@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen &amp; Admin | YUM-YUM</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f1a17">
+  <link rel="icon" href="/images/icon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <div id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <img src="/images/logo.webp" alt="" width="60" height="98">
+      <h1>Staff sign in</h1>
+      <p id="setup-msg" class="muted" hidden>No passwords are set yet. On your computer run <code>npm run set-password -- owner --remote</code>.</p>
+      <label class="field"><span>Password</span>
+        <input type="password" id="login-password" autocomplete="current-password" required maxlength="200">
+      </label>
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button class="btn primary block" type="submit">Sign in</button>
+      <a class="muted small" href="/">← Back to website</a>
+    </form>
+  </div>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <span class="brand">YUM-YUM <small id="role-label"></small></span>
+      <nav class="tabs" id="tabs" aria-label="Admin sections">
+        <button type="button" data-tab="orders" class="active">Orders <span class="pill" id="new-count" hidden>0</span></button>
+        <button type="button" data-tab="menu">Menu</button>
+        <button type="button" data-tab="locations" data-owner>Hours &amp; Locations</button>
+        <button type="button" data-tab="settings" data-owner>Settings</button>
+      </nav>
+      <button type="button" class="btn ghost small" id="logout">Sign out</button>
+    </header>
+
+    <main>
+      <section id="tab-orders" class="tab">
+        <div class="toolbar">
+          <button type="button" class="btn warn" id="sound-btn">🔔 Turn on order alerts</button>
+          <div class="seg" id="order-view">
+            <button type="button" data-view="active" class="active">Live board</button>
+            <button type="button" data-view="recent">Last 3 days</button>
+          </div>
+          <label class="inline">Location
+            <select id="order-loc"><option value="">All</option></select>
+          </label>
+          <div id="pause-controls" class="pause-controls"></div>
+          <span class="muted small" id="last-sync"></span>
+        </div>
+        <div id="orders-root"></div>
+      </section>
+
+      <section id="tab-menu" class="tab" hidden>
+        <div class="toolbar">
+          <label class="inline">Sold-out switches for
+            <select id="menu-loc"></select>
+          </label>
+          <input type="search" id="menu-search" placeholder="Search items…" aria-label="Search items">
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" id="add-category" data-owner>+ Category</button>
+          <button type="button" class="btn ghost" id="manage-groups" data-owner>Option groups</button>
+          <button type="button" class="btn primary" id="add-item" data-owner>+ Item</button>
+        </div>
+        <div id="menu-admin-root"></div>
+      </section>
+
+      <section id="tab-locations" class="tab" hidden>
+        <div id="locations-root"></div>
+      </section>
+
+      <section id="tab-settings" class="tab" hidden>
+        <div id="settings-root"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal"><div class="modal-inner" id="modal-inner"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

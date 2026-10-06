@@ -1,0 +1,98 @@
+# Puts client sites online automatically (free: GitHub Actions + Cloudflare).
+# - Any push that changes clients/<name>/ deploys that client.
+# - "Run workflow" button (Actions tab) deploys any site by folder name.
+# One-time setup: add 4 repository secrets (see START-HERE.md → "Automatic deploys").
+name: Deploy site
+
+on:
+  push:
+    paths: ['clients/**']
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Folder to deploy: clients/<name>, or . for YUM-YUM'
+        required: true
+        default: '.'
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    outputs:
+      dirs: ${{ steps.pick.outputs.dirs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        env:
+          SITE: ${{ inputs.site }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            # Only allow "." or clients/<slug> (blocks path tricks).
+            if ! printf '%s' "$SITE" | grep -Eq '^(\.|clients/[a-z0-9][a-z0-9-]*)$'; then
+              echo "::error::site must be . or clients/<name>"; exit 1
+            fi
+            dirs="$SITE"
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              base=$(git merge-base origin/main HEAD 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1)
+            else
+              base="$BEFORE"
+            fi
+            dirs=$(git diff --name-only "$base" HEAD -- clients/ | cut -d/ -f1-2 | sort -u | grep -E '^clients/[a-z0-9][a-z0-9-]*$' || true)
+          fi
+          json="["; sep=""
+          for d in $dirs; do
+            if [ -f "$d/wrangler.toml" ]; then json="$json$sep\"$d\""; sep=","; fi
+          done
+          json="$json]"
+          echo "Sites to deploy: $json"
+          echo "dirs=$json" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: find
+    if: needs.find.outputs.dirs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        dir: ${{ fromJson(needs.find.outputs.dirs) }}
+    concurrency:
+      group: deploy-${{ matrix.dir }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DEMO_OWNER_PASSWORD: ${{ secrets.DEMO_OWNER_PASSWORD }}
+      DEMO_STAFF_PASSWORD: ${{ secrets.DEMO_STAFF_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Cloudflare secrets
+        id: secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Cloudflare secrets not set yet, so this site was built but NOT deployed. See START-HERE.md → Automatic deploys."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Test only (no secrets yet)
+        if: steps.secrets.outputs.ok != 'true'
+        run: npm run check
+      - name: Test and deploy
+        if: steps.secrets.outputs.ok == 'true'
+        run: node scripts/ci-deploy.mjs

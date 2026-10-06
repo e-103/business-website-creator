@@ -1,0 +1,22 @@
+/* Order status page */
+.status-wrap { max-width: 640px; padding-top: 24px; padding-bottom: 48px; display: grid; gap: 16px; }
+#status-root { display: grid; gap: 16px; }
+.status-hero { background: var(--brand-red); color: #fff; border-radius: 22px; padding: 24px 20px; box-shadow: var(--shadow); }
+.status-hero h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); margin: 4px 0 6px; }
+.status-hero p { margin: 0; font-weight: 600; }
+.status-num { font-weight: 800; opacity: 0.9; letter-spacing: 0.04em; text-transform: uppercase; font-size: 14px; }
+.status-ready { background: var(--brand-green); }
+.status-completed { background: #3b3029; }
+.status-cancelled { background: #6b5d52; }
+.status-awaiting_payment { background: var(--brand-orange); color: #1f1a17; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0; margin: 0; counter-reset: step; }
+.steps li { font-size: 13px; font-weight: 800; color: var(--muted); text-align: center; padding-top: 12px; border-top: 5px solid var(--border); }
+.steps li.done { border-color: var(--brand-green); color: var(--ink); }
+.steps li.current { border-color: var(--brand-red); color: var(--brand-red); }
+.status-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.status-card h2 { font-size: 26px; }
+.status-thanks { font-family: var(--font-display); font-size: 26px; color: var(--brand-red); margin-bottom: 8px; }
+.status-facts { margin: 0 0 14px; display: grid; gap: 10px; }
+.status-facts dt { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.status-facts dd { margin: 0; font-weight: 600; }
+.status-foot { text-align: center; display: grid; gap: 8px; justify-items: center; }

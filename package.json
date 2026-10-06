@@ -1,0 +1,30 @@
+{
+  "name": "local-eats-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website + online ordering for local restaurants. Runs free on Cloudflare Pages + D1.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build && npm test",
+    "setup": "node scripts/setup.mjs",
+    "db:local": "npm run build && wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --file=build/seed.sql",
+    "db:remote": "npm run build && wrangler d1 migrations apply DB --remote && wrangler d1 execute DB --remote --file=build/seed.sql",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "set-password": "node scripts/set-password.mjs",
+    "dev": "npm run build && wrangler pages dev",
+    "deploy": "npm run check && wrangler d1 migrations apply DB --remote && wrangler pages deploy",
+    "new-client": "node scripts/new-client.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "sharp": "^0.35.5"
+  }
+}

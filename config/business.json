@@ -1,0 +1,217 @@
+{
+  "_readme": "Starting data for this business. `npm run build` turns this into build/seed.sql (first-time database fill) and public/css/theme.css. After launch, the OWNER edits menu/hours/settings in the admin panel; re-running the seed never overwrites their edits. Items/groups marked \"placeholder\": true need owner confirmation (see TO-CONFIRM.md).",
+
+  "business": {
+    "name": "YUM-YUM",
+    "tagline_en": "Bite into YUM-YUM!",
+    "tagline_es": "¡Muérdele a YUM-YUM!",
+    "founded": 1996,
+    "site_url": "https://yumyumrgv.com",
+    "instagram": "yumyumrgv",
+    "cuisine": ["Mexican", "Burgers", "Tacos", "Snacks"],
+    "price_range": "$",
+    "logo": "/images/logo.webp",
+    "image": "/images/og.jpg",
+    "timezone": "America/Chicago"
+  },
+
+  "theme": {
+    "red": "#d7332a",
+    "orange": "#f28c28",
+    "yellow": "#f6c21a",
+    "green": "#5fa83a",
+    "cream": "#fff6e0",
+    "ink": "#1f1a17"
+  },
+
+  "settings": {
+    "ordering_enabled": true,
+    "tax_mode": "included",
+    "tax_rate_bps": 825,
+    "allow_pay_at_pickup": true,
+    "allow_card": false,
+    "card_provider": "",
+    "lead_time_min": 20,
+    "slot_interval_min": 15,
+    "last_order_buffer_min": 15,
+    "max_items": 40,
+    "max_order_cents": 30000,
+    "notify_email": "",
+    "announcement_en": "",
+    "announcement_es": "",
+    "closures": [],
+    "turnstile_site_key": ""
+  },
+
+  "locations": [
+    {
+      "id": "mission",
+      "name": "Mission",
+      "address": "North Holland Avenue",
+      "city": "Mission",
+      "region": "TX",
+      "postal_code": "",
+      "phone": "(956) 580-6771",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Yum+Yum+North+Holland+Avenue+Mission+TX",
+      "lat": 26.2255821,
+      "lng": -98.332557,
+      "hours": {
+        "mon": [["10:00", "21:00"]], "tue": [["10:00", "21:00"]], "wed": [["10:00", "21:00"]],
+        "thu": [["10:00", "21:00"]], "fri": [["10:00", "21:00"]], "sat": [["10:00", "21:00"]], "sun": []
+      }
+    },
+    {
+      "id": "alton",
+      "name": "Alton",
+      "address": "3509 E Main Ave",
+      "city": "Alton",
+      "region": "TX",
+      "postal_code": "78573",
+      "phone": "(956) 583-7277",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Yum-Yum+Alton+3509+E+Main+Ave+Alton+TX+78573",
+      "lat": 26.2834263,
+      "lng": -98.2803624,
+      "hours": {
+        "mon": [["10:00", "21:00"]], "tue": [["10:00", "21:00"]], "wed": [["10:00", "21:00"]],
+        "thu": [["10:00", "21:00"]], "fri": [["10:00", "21:00"]], "sat": [["10:00", "21:00"]], "sun": []
+      }
+    }
+  ],
+
+  "modifier_groups": [
+    {
+      "id": "meat", "name_en": "Choose your meat", "name_es": "Escoge tu carne",
+      "type": "single", "required": true,
+      "options": [
+        { "id": "bistek", "name_en": "Bistek", "name_es": "Bistek", "price_cents": 0 },
+        { "id": "ternera", "name_en": "Ternera", "name_es": "Ternera", "price_cents": 0 },
+        { "id": "trompo", "name_en": "Trompo", "name_es": "Trompo", "price_cents": 0 }
+      ]
+    },
+    {
+      "id": "extras", "name_en": "Extras", "name_es": "Extras",
+      "type": "multi", "required": false,
+      "options": [
+        { "id": "avocado", "name_en": "Avocado", "name_es": "Aguacate", "price_cents": 150 },
+        { "id": "egg", "name_en": "Egg", "name_es": "Huevo", "price_cents": 200 },
+        { "id": "bacon", "name_en": "Bacon", "name_es": "Tocino", "price_cents": 150 },
+        { "id": "cheese_cup", "name_en": "Cup of cheese", "name_es": "Vaso de queso", "price_cents": 250 },
+        { "id": "sausage", "name_en": "Sausage", "name_es": "Salchicha", "price_cents": 350 }
+      ]
+    },
+    {
+      "id": "hold", "name_en": "Hold the…", "name_es": "Sin…",
+      "type": "multi", "required": false, "placeholder": true,
+      "options": [
+        { "id": "no_onion", "name_en": "No onion", "name_es": "Sin cebolla", "price_cents": 0 },
+        { "id": "no_tomato", "name_en": "No tomato", "name_es": "Sin tomate", "price_cents": 0 },
+        { "id": "no_lettuce", "name_en": "No lettuce", "name_es": "Sin lechuga", "price_cents": 0 },
+        { "id": "no_jalapeno", "name_en": "No jalapeño", "name_es": "Sin jalapeño", "price_cents": 0 },
+        { "id": "no_mayo", "name_en": "No mayo", "name_es": "Sin mayonesa", "price_cents": 0 }
+      ]
+    },
+    {
+      "id": "cheetos_size", "name_en": "Size", "name_es": "Tamaño",
+      "type": "single", "required": true,
+      "options": [
+        { "id": "regular", "name_en": "Regular", "name_es": "Regular", "price_cents": 0 },
+        { "id": "small", "name_en": "Small", "name_es": "Chico", "price_cents": -100 }
+      ]
+    }
+  ],
+
+  "categories": [
+    {
+      "id": "burgers", "name_en": "Burger Combos", "name_es": "Combos de Hamburguesa",
+      "items": [
+        { "id": "burger-sencilla", "name_en": "Sencilla", "name_es": "Sencilla", "desc_en": "Our classic burger", "desc_es": "Nuestra hamburguesa clásica", "price_cents": 850, "image": "/images/burger-fries.webp", "modifier_groups": ["extras", "hold"], "featured": true },
+        { "id": "burger-especial", "name_en": "Especial", "name_es": "Especial", "desc_en": "Ham & cheese", "desc_es": "Jamón y queso", "price_cents": 950, "modifier_groups": ["extras", "hold"] },
+        { "id": "eagle-burger", "name_en": "Eagle Burger", "name_es": "Eagle Burger", "desc_en": "Hot Cheetos & nacho cheese", "desc_es": "Hot Cheetos y queso nacho", "price_cents": 850, "image": "/images/burgers-promo.webp", "modifier_groups": ["extras", "hold"], "featured": true },
+        { "id": "double-meat", "name_en": "Double Meat", "name_es": "Doble Carne", "price_cents": 1250, "modifier_groups": ["extras", "hold"] },
+        { "id": "salchiburger", "name_en": "Salchiburger", "name_es": "Salchiburger", "price_cents": 1250, "modifier_groups": ["extras", "hold"] },
+        { "id": "trompo-burger", "name_en": "Trompo Burger", "name_es": "Trompo Burger", "price_cents": 1250, "modifier_groups": ["extras", "hold"] },
+        { "id": "chicken-burger", "name_en": "Chicken Burger", "name_es": "Hamburguesa de Pollo", "price_cents": 1250, "modifier_groups": ["extras", "hold"] },
+        { "id": "meteorite-burger", "name_en": "Meteorite Burger", "name_es": "Meteorite Burger", "price_cents": 1250, "modifier_groups": ["extras", "hold"] },
+        { "id": "mega-burger", "name_en": "Mega Burger", "name_es": "Mega Burger", "price_cents": 1675, "modifier_groups": ["extras", "hold"], "featured": true }
+      ]
+    },
+    {
+      "id": "tortas", "name_en": "Torta Combos", "name_es": "Combos de Tortas",
+      "items": [
+        { "id": "torta-breakfast", "name_en": "Breakfast Torta", "name_es": "Torta de Desayuno", "desc_en": "Combo comes with a soda only", "desc_es": "El combo incluye solo refresco", "price_cents": 700, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-ham-cheese", "name_en": "Ham & Cheese", "name_es": "Jamón y Queso", "price_cents": 850, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-ternera", "name_en": "Ternera", "name_es": "Ternera", "price_cents": 850, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-especial", "name_en": "Especial", "name_es": "Especial", "desc_en": "Ham, cheese, ternera", "desc_es": "Jamón, queso, ternera", "price_cents": 1025, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-super-especial", "name_en": "Super Especial", "name_es": "Super Especial", "desc_en": "Ham, ternera, bistek", "desc_es": "Jamón, ternera, bistek", "price_cents": 1250, "modifier_groups": ["extras", "hold"], "featured": true },
+        { "id": "torta-bistek", "name_en": "Bistek", "name_es": "Bistek", "price_cents": 1150, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-milanesa", "name_en": "Milanesa", "name_es": "Milanesa", "price_cents": 1150, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-trompo", "name_en": "Trompo", "name_es": "Trompo", "price_cents": 1150, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-cubana", "name_en": "Cubana", "name_es": "Cubana", "price_cents": 1250, "modifier_groups": ["extras", "hold"] },
+        { "id": "torta-de-la-barda", "name_en": "De La Barda", "name_es": "De La Barda", "price_cents": 1250, "modifier_groups": ["extras", "hold"] }
+      ]
+    },
+    {
+      "id": "tacos", "name_en": "Tacos", "name_es": "Tacos",
+      "note_en": "Bistek · Ternera · Trompo", "note_es": "Bistek · Ternera · Trompo",
+      "items": [
+        { "id": "tacos-maiz", "name_en": "Maíz (5 tacos)", "name_es": "Maíz (5 tacos)", "desc_en": "Five corn tortilla tacos", "desc_es": "Cinco tacos en tortilla de maíz", "price_cents": 1000, "image": "/images/tacos-ternera.webp", "modifier_groups": ["meat", "extras", "hold"], "featured": true },
+        { "id": "tacos-flour", "name_en": "Flour (3 tacos)", "name_es": "Harina (3 tacos)", "desc_en": "Three flour tortilla tacos", "desc_es": "Tres tacos en tortilla de harina", "price_cents": 1000, "modifier_groups": ["meat", "extras", "hold"] },
+        { "id": "tacos-matamoros", "name_en": "Matamoros Tacos", "name_es": "Tacos Matamoros", "price_cents": 1250, "image": "/images/tacos-promo.webp", "modifier_groups": ["meat", "extras", "hold"] }
+      ]
+    },
+    {
+      "id": "plates", "name_en": "Plate Combos", "name_es": "Platillos",
+      "items": [
+        { "id": "sincronizada", "name_en": "Sincronizada", "name_es": "Sincronizada", "desc_en": "Bistek, ternera or trompo", "desc_es": "Bistek, ternera o trompo", "price_cents": 1250, "modifier_groups": ["meat", "extras", "hold"] },
+        { "id": "tostadas-plate", "name_en": "Tostadas (3)", "name_es": "Tostadas (3)", "price_cents": 1250, "image": "/images/tostadas-plate.webp", "modifier_groups": ["extras", "hold"] },
+        { "id": "flautas-plate", "name_en": "Flautas (4)", "name_es": "Flautas (4)", "price_cents": 1050, "image": "/images/flautas-plate.webp", "modifier_groups": ["extras", "hold"], "featured": true },
+        { "id": "sopes-plate", "name_en": "Sopes (3)", "name_es": "Sopes (3)", "price_cents": 1050, "modifier_groups": ["extras", "hold"] },
+        { "id": "hotdog-bacon-plate", "name_en": "Hot Dog (with bacon)", "name_es": "Hot Dog (con tocino)", "price_cents": 850, "modifier_groups": ["extras", "hold"] },
+        { "id": "hotdog-footlong", "name_en": "Hot Dog Footlong", "name_es": "Hot Dog Footlong", "price_cents": 900, "modifier_groups": ["extras", "hold"] }
+      ]
+    },
+    {
+      "id": "kids", "name_en": "Kids Combos", "name_es": "Combos para Niños",
+      "items": [
+        { "id": "kids-nuggets", "name_en": "Chicken Nuggets", "name_es": "Nuggets de Pollo", "price_cents": 875 },
+        { "id": "kids-hotdog", "name_en": "Hot Dog", "name_es": "Hot Dog", "price_cents": 700 },
+        { "id": "kids-corndog", "name_en": "Corn Dog", "name_es": "Corn Dog", "price_cents": 700 }
+      ]
+    },
+    {
+      "id": "snacks", "name_en": "Snacks & Sides", "name_es": "Botanas y Acompañantes",
+      "items": [
+        { "id": "hotdog", "name_en": "Hot Dog", "name_es": "Hot Dog", "price_cents": 225 },
+        { "id": "hotdog-cheese", "name_en": "Hot Dog w/ Cheese", "name_es": "Hot Dog con Queso", "price_cents": 400 },
+        { "id": "hotdog-chili-cheese", "name_en": "Hot Dog w/ Chili Cheese", "name_es": "Hot Dog con Chili y Queso", "price_cents": 475 },
+        { "id": "hotdog-bacon", "name_en": "Hot Dog w/ Bacon", "name_es": "Hot Dog con Tocino", "price_cents": 325 },
+        { "id": "fries", "name_en": "French Fries", "name_es": "Papas Fritas", "price_cents": 350 },
+        { "id": "fries-cheese", "name_en": "French Fries w/ Cheese", "name_es": "Papas con Queso", "price_cents": 400 },
+        { "id": "fries-chili-cheese", "name_en": "French Fries w/ Chili Cheese", "name_es": "Papas con Chili y Queso", "price_cents": 475 },
+        { "id": "frito-pie", "name_en": "Frito Pie", "name_es": "Frito Pie", "price_cents": 475 },
+        { "id": "onion-rings", "name_en": "Onion Rings", "name_es": "Aros de Cebolla", "price_cents": 400, "image": "/images/onion-rings.webp", "featured": true },
+        { "id": "cheeto-papas", "name_en": "Cheeto Papas", "name_es": "Cheeto Papas", "price_cents": 450 },
+        { "id": "salchipapas", "name_en": "Salchipapas", "name_es": "Salchipapas", "price_cents": 700 },
+        { "id": "burrito", "name_en": "Burrito", "name_es": "Burrito", "price_cents": 225 },
+        { "id": "burrito-cheese", "name_en": "Burrito w/ Cheese", "name_es": "Burrito con Queso", "price_cents": 400 },
+        { "id": "burrito-chili-cheese", "name_en": "Burrito w/ Chili Cheese", "name_es": "Burrito con Chili y Queso", "price_cents": 475 },
+        { "id": "burrito-deluxe", "name_en": "Burrito Deluxe", "name_es": "Burrito Deluxe", "price_cents": 500 },
+        { "id": "corndog", "name_en": "Corn Dog", "name_es": "Corn Dog", "price_cents": 225 },
+        { "id": "nachos", "name_en": "Nachos", "name_es": "Nachos", "price_cents": 475 },
+        { "id": "fajinachos", "name_en": "Fajinachos", "name_es": "Fajinachos", "price_cents": 625 },
+        { "id": "mozzarella-sticks", "name_en": "Mozzarella Sticks", "name_es": "Palitos de Mozzarella", "price_cents": 300 },
+        { "id": "hot-cheetos-cheese", "name_en": "Hot Cheetos w/ Cheese", "name_es": "Hot Cheetos con Queso", "desc_en": "Small $1.75", "desc_es": "Chico $1.75", "price_cents": 275, "modifier_groups": ["cheetos_size"] },
+        { "id": "sope", "name_en": "Sope (1)", "name_es": "Sope (1)", "price_cents": 225 },
+        { "id": "tostada", "name_en": "Tostada (1)", "name_es": "Tostada (1)", "price_cents": 250 }
+      ]
+    },
+    {
+      "id": "drinks", "name_en": "Drinks", "name_es": "Bebidas",
+      "items": [
+        { "id": "mexican-soda", "name_en": "Mexican Soda", "name_es": "Refresco Mexicano", "price_cents": 350 },
+        { "id": "jarritos", "name_en": "Jarritos", "name_es": "Jarritos", "price_cents": 250 },
+        { "id": "soda-can", "name_en": "Soda (can)", "name_es": "Soda de Lata", "price_cents": 200 }
+      ]
+    }
+  ]
+}
