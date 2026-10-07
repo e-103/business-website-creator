@@ -1,0 +1,1256 @@
+{
+  "_readme": "Starting data for this business. `npm run build` turns this into build/seed.sql (first-time database fill) and public/css/theme.css. After launch, the OWNER edits menu/hours/settings in the admin panel; re-running the seed never overwrites their edits. Items/groups marked \"placeholder\": true need owner confirmation (see TO-CONFIRM.md).",
+  "business": {
+    "name": "El Ronco Servi-Car",
+    "tagline_en": "Snacks, micheladas & aguas frescas without leaving your car",
+    "tagline_es": "Snacks, micheladas y aguas frescas sin bajarte del carro",
+    "founded": null,
+    "site_url": "https://elroncoservicar.com",
+    "instagram": "elroncoservicar",
+    "cuisine": [
+      "Mexican snacks",
+      "Antojitos",
+      "Mariscos",
+      "Aguas frescas"
+    ],
+    "price_range": "$",
+    "logo": "/images/logo.webp",
+    "image": "/images/og.jpg",
+    "timezone": "America/Chicago"
+  },
+  "theme": {
+    "red": "#c8321c",
+    "orange": "#e0861a",
+    "yellow": "#f2d813",
+    "green": "#2563ad",
+    "cream": "#fffaea",
+    "ink": "#161412"
+  },
+  "settings": {
+    "ordering_enabled": true,
+    "tax_mode": "added",
+    "tax_rate_bps": 825,
+    "allow_pay_at_pickup": true,
+    "allow_card": false,
+    "card_provider": "",
+    "lead_time_min": 15,
+    "slot_interval_min": 15,
+    "last_order_buffer_min": 15,
+    "max_items": 40,
+    "max_order_cents": 30000,
+    "notify_email": "",
+    "announcement_en": "",
+    "announcement_es": "",
+    "closures": [],
+    "turnstile_site_key": ""
+  },
+  "locations": [
+    {
+      "id": "edinburg-alberta",
+      "name": "Edinburg (Alberta)",
+      "address": "2914 E. Alberta Rd.",
+      "city": "Edinburg",
+      "region": "TX",
+      "postal_code": "78542",
+      "phone": "(956) 884-9968",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Ronco+Servi-Car+2914+E.+Alberta+Rd.+Edinburg+TX+78542",
+      "lat": null,
+      "lng": null,
+      "hours": {
+        "mon": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "tue": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "wed": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "thu": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "fri": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ],
+        "sat": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "name": "Mission",
+      "address": "1728 W. Griffin Pkwy",
+      "city": "Mission",
+      "region": "TX",
+      "postal_code": "78572",
+      "phone": "(956) 884-9968",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Ronco+Servi-Car+1728+W.+Griffin+Pkwy+Mission+TX+78572",
+      "lat": null,
+      "lng": null,
+      "hours": {
+        "mon": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "tue": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "wed": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "thu": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "fri": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ],
+        "sat": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "edinburg-montecristo",
+      "name": "Edinburg (Monte Cristo)",
+      "address": "2621 E. Monte Cristo Rd.",
+      "city": "Edinburg",
+      "region": "TX",
+      "postal_code": "78542",
+      "phone": "(956) 884-9968",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Ronco+Servi-Car+2621+E.+Monte+Cristo+Rd.+Edinburg+TX+78542",
+      "lat": null,
+      "lng": null,
+      "hours": {
+        "mon": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "tue": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "wed": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "thu": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "fri": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ],
+        "sat": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mcallen",
+      "name": "McAllen",
+      "address": "1410 S. Jackson Rd., Ste 6",
+      "city": "McAllen",
+      "region": "TX",
+      "postal_code": "78503",
+      "phone": "(956) 884-9968",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Ronco+Servi-Car+1410+S.+Jackson+Rd.,+Ste+6+McAllen+TX+78503",
+      "lat": null,
+      "lng": null,
+      "hours": {
+        "mon": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "tue": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "wed": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "thu": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "fri": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ],
+        "sat": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "weslaco",
+      "name": "Weslaco",
+      "address": "512 Professional Dr.",
+      "city": "Weslaco",
+      "region": "TX",
+      "postal_code": "78596",
+      "phone": "(956) 884-9968",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Ronco+Servi-Car+512+Professional+Dr.+Weslaco+TX+78596",
+      "lat": null,
+      "lng": null,
+      "hours": {
+        "mon": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "tue": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "wed": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "thu": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "fri": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ],
+        "sat": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "donna",
+      "name": "Donna",
+      "address": "405 N. Val Verde Rd.",
+      "city": "Donna",
+      "region": "TX",
+      "postal_code": "78537",
+      "phone": "(956) 884-9968",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Ronco+Servi-Car+405+N.+Val+Verde+Rd.+Donna+TX+78537",
+      "lat": null,
+      "lng": null,
+      "hours": {
+        "mon": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "tue": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "wed": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "thu": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "fri": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ],
+        "sat": [
+          [
+            "12:00",
+            "23:00"
+          ]
+        ]
+      }
+    }
+  ],
+  "modifier_groups": [
+    {
+      "id": "size-camaron",
+      "name_en": "Size",
+      "name_es": "Tamaño",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "regular",
+          "name_en": "Regular",
+          "name_es": "Regular",
+          "price_cents": 0
+        },
+        {
+          "id": "grande",
+          "name_en": "Grande",
+          "name_es": "Grande",
+          "price_cents": 624
+        }
+      ]
+    },
+    {
+      "id": "size-camaron-cs",
+      "name_en": "Size",
+      "name_es": "Tamaño",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "regular",
+          "name_en": "Regular",
+          "name_es": "Regular",
+          "price_cents": 0
+        },
+        {
+          "id": "grande",
+          "name_en": "Grande",
+          "name_es": "Grande",
+          "price_cents": 619
+        }
+      ]
+    },
+    {
+      "id": "size-coctel",
+      "name_en": "Size",
+      "name_es": "Tamaño",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "regular",
+          "name_en": "Regular",
+          "name_es": "Regular",
+          "price_cents": 0
+        },
+        {
+          "id": "grande",
+          "name_en": "Grande",
+          "name_es": "Grande",
+          "price_cents": 469
+        }
+      ]
+    },
+    {
+      "id": "size-elote",
+      "name_en": "Size",
+      "name_es": "Tamaño",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "regular",
+          "name_en": "Regular",
+          "name_es": "Regular",
+          "price_cents": 0
+        },
+        {
+          "id": "grande",
+          "name_en": "Grande",
+          "name_es": "Grande",
+          "price_cents": 350
+        }
+      ]
+    },
+    {
+      "id": "size-fresas",
+      "name_en": "Size",
+      "name_es": "Tamaño",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "regular",
+          "name_en": "Regular",
+          "name_es": "Regular",
+          "price_cents": 0
+        },
+        {
+          "id": "grande",
+          "name_en": "Grande",
+          "name_es": "Grande",
+          "price_cents": 424
+        }
+      ]
+    },
+    {
+      "id": "size-dubai",
+      "name_en": "Size",
+      "name_es": "Tamaño",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "regular",
+          "name_en": "Regular",
+          "name_es": "Regular",
+          "price_cents": 0
+        },
+        {
+          "id": "grande",
+          "name_en": "Grande",
+          "name_es": "Grande",
+          "price_cents": 500
+        }
+      ]
+    },
+    {
+      "id": "size-nieve",
+      "name_en": "Size",
+      "name_es": "Tamaño",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "small",
+          "name_en": "Small",
+          "name_es": "Chico",
+          "price_cents": 0
+        },
+        {
+          "id": "grande",
+          "name_en": "Grande",
+          "name_es": "Grande",
+          "price_cents": 225
+        }
+      ]
+    },
+    {
+      "id": "nieve-flavor",
+      "name_en": "Flavor",
+      "name_es": "Sabor",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "chamoyada",
+          "name_en": "Chamoyada",
+          "name_es": "Chamoyada",
+          "price_cents": 0
+        },
+        {
+          "id": "cherry",
+          "name_en": "Cherry",
+          "name_es": "Cherry",
+          "price_cents": 0
+        },
+        {
+          "id": "chocolate",
+          "name_en": "Chocolate",
+          "name_es": "Chocolate",
+          "price_cents": 0
+        },
+        {
+          "id": "coco",
+          "name_en": "Coconut",
+          "name_es": "Coco",
+          "price_cents": 0
+        },
+        {
+          "id": "delight",
+          "name_en": "Delight",
+          "name_es": "Delight",
+          "price_cents": 0
+        },
+        {
+          "id": "fresa",
+          "name_en": "Strawberry",
+          "name_es": "Fresa",
+          "price_cents": 0
+        },
+        {
+          "id": "lim-n",
+          "name_en": "Lime",
+          "name_es": "Limón",
+          "price_cents": 0
+        },
+        {
+          "id": "mango",
+          "name_en": "Mango",
+          "name_es": "Mango",
+          "price_cents": 0
+        },
+        {
+          "id": "mango-lucas",
+          "name_en": "Mango Lucas",
+          "name_es": "Mango Lucas",
+          "price_cents": 0
+        },
+        {
+          "id": "pepino-lim-n",
+          "name_en": "Cucumber-lime",
+          "name_es": "Pepino / Limón",
+          "price_cents": 0
+        },
+        {
+          "id": "picadily",
+          "name_en": "Picadily",
+          "name_es": "Picadily",
+          "price_cents": 0
+        },
+        {
+          "id": "rainbow",
+          "name_en": "Rainbow",
+          "name_es": "Rainbow",
+          "price_cents": 0
+        },
+        {
+          "id": "sand-a",
+          "name_en": "Watermelon",
+          "name_es": "Sandía",
+          "price_cents": 0
+        },
+        {
+          "id": "vanilla",
+          "name_en": "Vanilla",
+          "name_es": "Vanilla",
+          "price_cents": 0
+        }
+      ]
+    },
+    {
+      "id": "shake-flavor",
+      "name_en": "Flavor",
+      "name_es": "Sabor",
+      "type": "single",
+      "required": true,
+      "options": [
+        {
+          "id": "coffee",
+          "name_en": "Coffee",
+          "name_es": "Café",
+          "price_cents": 0
+        },
+        {
+          "id": "cookies-cream",
+          "name_en": "Cookies & Cream",
+          "name_es": "Cookies & Cream",
+          "price_cents": 0
+        },
+        {
+          "id": "strawberry",
+          "name_en": "Strawberry",
+          "name_es": "Fresa",
+          "price_cents": 0
+        },
+        {
+          "id": "vanilla",
+          "name_en": "Vanilla",
+          "name_es": "Vainilla",
+          "price_cents": 0
+        },
+        {
+          "id": "gansito",
+          "name_en": "Gansito",
+          "name_es": "Gansito",
+          "price_cents": 0
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "name_en": "How do you like it?",
+      "name_es": "¿Cómo lo quieres?",
+      "type": "multi",
+      "required": false,
+      "placeholder": true,
+      "options": [
+        {
+          "id": "extra-chamoy",
+          "name_en": "Extra chamoy",
+          "name_es": "Extra chamoy",
+          "price_cents": 0
+        },
+        {
+          "id": "extra-tajin",
+          "name_en": "Extra Tajín",
+          "name_es": "Extra Tajín",
+          "price_cents": 0
+        },
+        {
+          "id": "extra-limon",
+          "name_en": "Extra lime",
+          "name_es": "Extra limón",
+          "price_cents": 0
+        },
+        {
+          "id": "no-chile",
+          "name_en": "Not spicy (no chile)",
+          "name_es": "Sin chile",
+          "price_cents": 0
+        },
+        {
+          "id": "sauce-side",
+          "name_en": "Sauce on the side",
+          "name_es": "Salsa aparte",
+          "price_cents": 0
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "mariscos",
+      "name_en": "Shrimp, Ceviche & Carne Seca",
+      "name_es": "Camarón, Ceviche y Carne Seca",
+      "items": [
+        {
+          "id": "carne-seca-deluxe",
+          "name_en": "Carne Seca Deluxe",
+          "name_es": "Carne Seca Deluxe",
+          "price_cents": 1700,
+          "modifier_groups": [
+            "how"
+          ],
+          "featured": true
+        },
+        {
+          "id": "carne-seca-preparado",
+          "name_en": "Carne Seca Preparado",
+          "name_es": "Carne Seca Preparado",
+          "price_cents": 1000,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "camaron-preparado",
+          "name_en": "Camarón Preparado",
+          "name_es": "Camarón Preparado",
+          "price_cents": 675,
+          "modifier_groups": [
+            "size-camaron",
+            "how"
+          ],
+          "featured": true
+        },
+        {
+          "id": "camaron-carne-seca",
+          "name_en": "Camarón Preparado with Carne Seca",
+          "name_es": "Camarón Preparado c/Carne Seca",
+          "price_cents": 830,
+          "modifier_groups": [
+            "size-camaron-cs",
+            "how"
+          ]
+        },
+        {
+          "id": "ceviche-botanero",
+          "name_en": "Ceviche Botanero",
+          "name_es": "Ceviche Botanero",
+          "price_cents": 899,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "coctel-camaron",
+          "name_en": "Coctel de Camarón",
+          "name_es": "Coctel de Camarón",
+          "price_cents": 830,
+          "modifier_groups": [
+            "size-coctel",
+            "how"
+          ]
+        },
+        {
+          "id": "mar-y-tierra",
+          "name_en": "Mar y Tierra",
+          "name_es": "Mar y Tierra",
+          "price_cents": 1599,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "tosti-aguachile",
+          "name_en": "Tosti-Aguachile",
+          "name_es": "Tosti-Aguachile",
+          "price_cents": 899,
+          "modifier_groups": [
+            "how"
+          ],
+          "featured": true
+        },
+        {
+          "id": "tosti-ronco",
+          "name_en": "Tosti-Ronco",
+          "name_es": "Tosti-Ronco",
+          "price_cents": 799,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "tostadas-aguachile",
+          "name_en": "Tostadas de Aguachile",
+          "name_es": "Tostadas de Aguachile",
+          "price_cents": 1000,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "tostadas-camaron",
+          "name_en": "Tostadas de Camarón",
+          "name_es": "Tostadas de Camarón",
+          "price_cents": 850,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "tostadas-ceviche",
+          "name_en": "Tostadas de Ceviche",
+          "name_es": "Tostadas de Ceviche",
+          "price_cents": 850,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "lays-camaron-carne-seca",
+          "name_en": "Lays with Shrimp & Carne Seca",
+          "name_es": "Lays con Camarón y Carne Seca",
+          "price_cents": 899,
+          "modifier_groups": [
+            "how"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chips",
+      "name_en": "Chips & Nachos",
+      "name_es": "Chips y Nachos",
+      "items": [
+        {
+          "id": "doritos-locos",
+          "name_en": "Doritos Locos",
+          "name_es": "Doritos Locos",
+          "price_cents": 899,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "tostitos-preparados",
+          "name_en": "Tostitos Preparados",
+          "name_es": "Tostitos Preparados",
+          "price_cents": 899,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "ronco-chips",
+          "name_en": "Ronco Chips",
+          "name_es": "Ronco Chips",
+          "price_cents": 850,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "chipotle-chips",
+          "name_en": "Chipotle Chips",
+          "name_es": "Chipotle Chips",
+          "price_cents": 850,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "hot-nuts",
+          "name_en": "Hot Nuts Preparados",
+          "name_es": "Hot Nuts Preparados",
+          "price_cents": 825,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "marranada",
+          "name_en": "Marranada",
+          "name_es": "Marranada",
+          "price_cents": 725,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "pika-cheetos",
+          "name_en": "Pika Cheetos",
+          "name_es": "Pika Cheetos",
+          "price_cents": 599,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "sabritones",
+          "name_en": "Sabritones Preparados",
+          "name_es": "Sabritones Preparados",
+          "price_cents": 599,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "corn-nuts",
+          "name_en": "Corn Nuts Preparados",
+          "name_es": "Corn Nuts Preparados",
+          "price_cents": 499,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "gomitas",
+          "name_en": "Gomitas Preparadas",
+          "name_es": "Gomitas Preparadas",
+          "price_cents": 425,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "frito-pie",
+          "name_en": "Frito Pie",
+          "name_es": "Frito Pie",
+          "price_cents": 550,
+          "modifier_groups": []
+        },
+        {
+          "id": "fritos-queso",
+          "name_en": "Fritos with Cheese",
+          "name_es": "Fritos con Queso",
+          "price_cents": 475,
+          "modifier_groups": []
+        },
+        {
+          "id": "nachos",
+          "name_en": "Nachos",
+          "name_es": "Nachos",
+          "price_cents": 465,
+          "modifier_groups": []
+        },
+        {
+          "id": "nachos-elote",
+          "name_en": "Nachos with Elote",
+          "name_es": "Nachos con Elote",
+          "price_cents": 625,
+          "modifier_groups": []
+        }
+      ]
+    },
+    {
+      "id": "elotes-fruta",
+      "name_en": "Elotes, Fruit & Pickles",
+      "name_es": "Elotes, Fruta y Pickles",
+      "items": [
+        {
+          "id": "elote-ch",
+          "name_en": "Elote Ch",
+          "name_es": "Elote Ch",
+          "price_cents": 375,
+          "modifier_groups": [
+            "size-elote",
+            "how"
+          ]
+        },
+        {
+          "id": "elote-chorreado",
+          "name_en": "Elote Chorreado",
+          "name_es": "Elote Chorreado",
+          "price_cents": 649,
+          "modifier_groups": [
+            "how"
+          ],
+          "featured": true
+        },
+        {
+          "id": "elote-entero-chorreado",
+          "name_en": "Elote Entero Chorreado",
+          "name_es": "Elote Entero Chorreado",
+          "price_cents": 699,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "elote-entero-empanizado",
+          "name_en": "Elote Entero Empanizado",
+          "name_es": "Elote Entero Empanizado",
+          "price_cents": 550,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "fresas-crema",
+          "name_en": "Fresas con Crema",
+          "name_es": "Fresas con Crema",
+          "price_cents": 575,
+          "modifier_groups": [
+            "size-fresas"
+          ],
+          "desc_en": "Strawberries & cream",
+          "desc_es": "Fresas con crema",
+          "featured": true
+        },
+        {
+          "id": "fresas-dubai",
+          "name_en": "Fresas Dubai",
+          "name_es": "Fresas Dubai",
+          "price_cents": 1000,
+          "modifier_groups": [
+            "size-dubai"
+          ]
+        },
+        {
+          "id": "fruta-chamoy",
+          "name_en": "Fruit with Chamoy",
+          "name_es": "Fruta con Chamoy",
+          "price_cents": 725,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "manzana-preparada",
+          "name_en": "Manzana Preparada",
+          "name_es": "Manzana Preparada",
+          "price_cents": 775,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "crazy-cucumber",
+          "name_en": "Crazy Cucumber",
+          "name_es": "Crazy Cucumber",
+          "price_cents": 739,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "pepino-preparado",
+          "name_en": "Pepino Preparado",
+          "name_es": "Pepino Preparado",
+          "price_cents": 550,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "pepino-shots",
+          "name_en": "Pepino Shots",
+          "name_es": "Pepino Shots",
+          "price_cents": 739,
+          "modifier_groups": [
+            "how"
+          ]
+        },
+        {
+          "id": "chamoy-pickle",
+          "name_en": "Chamoy Pickle",
+          "name_es": "Chamoy Pickle",
+          "price_cents": 325,
+          "modifier_groups": []
+        },
+        {
+          "id": "pickle-enchilados",
+          "name_en": "Pickle Enchilados",
+          "name_es": "Pickle Enchilados",
+          "price_cents": 775,
+          "modifier_groups": []
+        },
+        {
+          "id": "gansito-preparado",
+          "name_en": "Gansito Preparado",
+          "name_es": "Gansito Preparado",
+          "price_cents": 725,
+          "modifier_groups": []
+        }
+      ]
+    },
+    {
+      "id": "combos",
+      "name_en": "Hot Dogs & More",
+      "name_es": "Hot Dogs y Más",
+      "items": [
+        {
+          "id": "hotdog-combo",
+          "name_en": "Hot Dog Combo",
+          "name_es": "Combo de Hot Dog",
+          "price_cents": 549,
+          "modifier_groups": []
+        },
+        {
+          "id": "chilidog-combo",
+          "name_en": "Chili Dog Combo",
+          "name_es": "Combo de Chili Dog",
+          "price_cents": 549,
+          "modifier_groups": []
+        },
+        {
+          "id": "sandwich-bowl",
+          "name_en": "Sandwich Bowl",
+          "name_es": "Sandwich Bowl",
+          "price_cents": 700,
+          "modifier_groups": []
+        }
+      ]
+    },
+    {
+      "id": "aguas",
+      "name_en": "Aguas Frescas & Lemonades",
+      "name_es": "Aguas Frescas y Limonadas",
+      "items": [
+        {
+          "id": "agua-horchata",
+          "name_en": "Horchata",
+          "name_es": "Agua de Horchata",
+          "price_cents": 599,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "agua-jamaica",
+          "name_en": "Jamaica (hibiscus)",
+          "name_es": "Agua de Jamaica",
+          "price_cents": 599,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "agua-limon",
+          "name_en": "Lime",
+          "name_es": "Agua de Limón",
+          "price_cents": 549,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "agua-mango",
+          "name_en": "Mango",
+          "name_es": "Agua de Mango",
+          "price_cents": 549,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "agua-melon",
+          "name_en": "Cantaloupe",
+          "name_es": "Agua de Melón",
+          "price_cents": 549,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "agua-pepino",
+          "name_en": "Cucumber",
+          "name_es": "Agua de Pepino",
+          "price_cents": 549,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "agua-pina",
+          "name_en": "Pineapple",
+          "name_es": "Agua de Piña",
+          "price_cents": 549,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "agua-sandia",
+          "name_en": "Watermelon",
+          "name_es": "Agua de Sandía",
+          "price_cents": 549,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "cucumber-lemonade",
+          "name_en": "Cucumber Lemonade",
+          "name_es": "Limonada de Pepino",
+          "price_cents": 625,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "mango-lemonade",
+          "name_en": "Mango Lemonade",
+          "name_es": "Limonada de Mango",
+          "price_cents": 625,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "strawberry-lemonade",
+          "name_en": "Strawberry Lemonade",
+          "name_es": "Limonada de Fresa",
+          "price_cents": 625,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        },
+        {
+          "id": "rosita-drink",
+          "name_en": "Rosita Drink",
+          "name_es": "Rosita Drink",
+          "price_cents": 700,
+          "modifier_groups": [],
+          "image": "/images/aguas-frescas.webp"
+        }
+      ]
+    },
+    {
+      "id": "nieves-shakes",
+      "name_en": "Nieve & Shakes",
+      "name_es": "Nieves y Malteadas",
+      "items": [
+        {
+          "id": "nieve-natural",
+          "name_en": "Nieve Natural",
+          "name_es": "Nieve Natural",
+          "price_cents": 525,
+          "modifier_groups": [
+            "size-nieve",
+            "nieve-flavor"
+          ],
+          "desc_en": "Small $5.25 · Grande $7.50",
+          "desc_es": "Chica $5.25 · Grande $7.50"
+        },
+        {
+          "id": "shake",
+          "name_en": "Shake",
+          "name_es": "Malteada (Shake)",
+          "price_cents": 800,
+          "modifier_groups": [
+            "shake-flavor"
+          ],
+          "desc_en": "Coffee, Cookies & Cream, Strawberry, Vanilla or Gansito",
+          "desc_es": "Café, Cookies & Cream, Fresa, Vainilla o Gansito"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "business_name": "El Ronco Servi-Car",
+  "business_type": "snack",
+  "business_type_label": "Snack shop / antojitos / raspa stand",
+  "current_website": "https://elroncoservicar.com/menu",
+  "city": "Edinburg, TX",
+  "slug": "el-ronco-servicar",
+  "created": "2026-10-07",
+  "status": "built: ready for demo deploy",
+  "personal_connection": "Their snack shop is right down the road from my house; I pass by it every day (which location: to fill in).",
+  "sources": [
+    "https://elroncoservicar.com (home, /menu, /snacks, /drinks, /now-hiring; EL RONCO MENU 2026.png)",
+    "https://members.missionchamber.com/list/member/el-ronco-servicar-llc-725",
+    "https://www.tdlr.texas.gov/TABS/Projects/TABS2024026055",
+    "Yelp/DoorDash/aggregator listings via web search (hours)"
+  ]
+}
