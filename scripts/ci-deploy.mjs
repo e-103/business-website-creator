@@ -21,7 +21,7 @@ function explain(err, what) {
       '  • CLOUDFLARE_API_TOKEN: must be the token VALUE shown once after "Create Token" (not its name/ID), no spaces.\n' +
       '  • The token needs BOTH permissions: Account → Cloudflare Pages → Edit, and Account → D1 → Edit.\n' +
       '  • CLOUDFLARE_ACCOUNT_ID: the 32-character Account ID from Workers & Pages (not a Zone ID).';
-  } else if (/code: 7003|Could not route|account.*not found|No account/i.test(text)) {
+  } else if (/Invalid account ID|code: 7003|Could not route|account.*not found|No account/i.test(text)) {
     hint = 'CLOUDFLARE_ACCOUNT_ID looks wrong. Copy it again from Cloudflare → Workers & Pages → Account ID.';
   } else if (/code: 10000.*pages|pages.*not authorized|code: 8000/i.test(text)) {
     hint = 'The token is missing the "Cloudflare Pages → Edit" permission.';
@@ -43,7 +43,18 @@ const wrangler = (args, { inherit = false, what = 'talking to Cloudflare' } = {}
 const npm = (args) => execFileSync('npm', args, { stdio: 'inherit' });
 
 for (const key of ['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID']) {
+  // Forgive spaces/line breaks picked up when copy-pasting the secret.
+  process.env[key] = (process.env[key] || '').trim();
   if (!process.env[key]) { console.error(`Missing ${key}. Add it in GitHub → Settings → Secrets and variables → Actions.`); process.exit(1); }
+}
+if (!/^[0-9a-f]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID)) {
+  const v = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const msg = `CLOUDFLARE_ACCOUNT_ID should be exactly 32 letters/numbers (0-9, a-f). The saved value is ${v.length} characters` +
+    `${/\s/.test(v) ? ' and contains spaces' : ''}${/[^0-9a-z]/i.test(v) ? ' and contains symbols like : / or -' : ''}.\n` +
+    '👉 Cloudflare → Workers & Pages → right side "Account ID" → click Copy → paste ONLY that into the GitHub secret.';
+  console.error(`\n✘ ${msg}\n`);
+  summary(`### ❌ Account ID is not in the right format\n\n${msg.replace(/\n/g, '\n\n')}`);
+  process.exit(1);
 }
 
 const tomlPath = 'wrangler.toml';
