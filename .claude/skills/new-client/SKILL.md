@@ -153,8 +153,9 @@ Tell the user: what was found and fixed, every placeholder/assumption, test resu
 Fill the brackets from the intake and research. Keep it under ~90 seconds spoken,
 warm and specific, with no hype and no made-up numbers.
 
-1. **Who I am**: "Hi, I'm [Your name]. I'm a student software developer at
-   St. Edward's University in Austin." + the personal connection from the intake.
+1. **Who I am**: "Hi, I'm Emiliano Luna. I'm a computer science and software
+   engineering major at St. Edward's University in Austin." + the personal
+   connection from the intake (he's from Mission, TX; went to Mission High School).
 2. **Why them**: one genuine, specific compliment (years in business, a signature item).
 3. **The problem (gently)**: 2–3 verified issues with the current site.
 4. **What I built**: "I already built a working version. Can I show you on my phone?"
