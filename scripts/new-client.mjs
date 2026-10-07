@@ -21,7 +21,7 @@ export const BUSINESS_TYPES = {
 
 // Never copied into a client folder: build output, secrets, git, and Yum-Yum-only files.
 const SKIP = new Set(['node_modules', '.wrangler', 'build', '.git', '.github', '.dev.vars', '.claude', 'clients', 'client-sites',
-  'SALES-NOTES.md', 'TO-CONFIRM.md', 'PITCH-SCRIPT.md', 'CLIENT-INTAKE.json']);
+  'SALES-NOTES.md', 'TO-CONFIRM.md', 'PITCH-SCRIPT.md', 'CLIENT-INTAKE.json', 'CHEATSHEET.md']);
 
 export function slugify(s) {
   return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
