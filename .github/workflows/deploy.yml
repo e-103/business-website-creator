@@ -23,7 +23,7 @@ jobs:
     outputs:
       dirs: ${{ steps.pick.outputs.dirs }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - id: pick
@@ -76,7 +76,7 @@ jobs:
       DEMO_OWNER_PASSWORD: ${{ secrets.DEMO_OWNER_PASSWORD }}
       DEMO_STAFF_PASSWORD: ${{ secrets.DEMO_STAFF_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check Cloudflare secrets
         id: secrets
         run: |
@@ -86,7 +86,7 @@ jobs:
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm ci --no-audit --no-fund

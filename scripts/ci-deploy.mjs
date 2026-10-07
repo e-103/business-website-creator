@@ -8,10 +8,39 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { hashPassword } from '../lib/security.js';
 
-const wrangler = (args, { inherit = false } = {}) =>
-  execFileSync('npx', ['wrangler', ...args], { encoding: 'utf8', stdio: inherit ? 'inherit' : ['ignore', 'pipe', 'pipe'] });
-const npm = (args) => execFileSync('npm', args, { stdio: 'inherit' });
 const summary = (line) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + '\n'); };
+
+const stripAnsi = (s) => String(s || '').replace(/\x1B\[[0-9;]*m/g, '');
+
+/** Turn Cloudflare's error into a plain-English fix, then stop. */
+function explain(err, what) {
+  const text = stripAnsi(`${err.stdout || ''}\n${err.stderr || ''}\n${err.message || ''}`);
+  let hint = 'See the error above.';
+  if (/Authentication error|code: 10000|code: 6003|code: 6111|code: 9109|Invalid access token|Unable to authenticate/i.test(text)) {
+    hint = 'Cloudflare rejected the login. Fix the GitHub secrets:\n' +
+      '  • CLOUDFLARE_API_TOKEN: must be the token VALUE shown once after "Create Token" (not its name/ID), no spaces.\n' +
+      '  • The token needs BOTH permissions: Account → Cloudflare Pages → Edit, and Account → D1 → Edit.\n' +
+      '  • CLOUDFLARE_ACCOUNT_ID: the 32-character Account ID from Workers & Pages (not a Zone ID).';
+  } else if (/code: 7003|Could not route|account.*not found|No account/i.test(text)) {
+    hint = 'CLOUDFLARE_ACCOUNT_ID looks wrong. Copy it again from Cloudflare → Workers & Pages → Account ID.';
+  } else if (/code: 10000.*pages|pages.*not authorized|code: 8000/i.test(text)) {
+    hint = 'The token is missing the "Cloudflare Pages → Edit" permission.';
+  }
+  const detail = text.split('\n').filter((l) => /ERROR|error|failed|✘/.test(l)).slice(0, 6).join('\n');
+  console.error(`\n✘ Failed while ${what}.\n${detail}\n\n👉 ${hint}\n`);
+  summary(`### ❌ Deploy failed while ${what}\n\n${hint.replace(/\n/g, '\n\n')}`);
+  process.exit(1);
+}
+
+const wrangler = (args, { inherit = false, what = 'talking to Cloudflare' } = {}) => {
+  try {
+    return execFileSync('npx', ['wrangler', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (err) {
+    if (inherit && err.stdout) process.stdout.write(err.stdout);
+    explain(err, what);
+  }
+};
+const npm = (args) => execFileSync('npm', args, { stdio: 'inherit' });
 
 for (const key of ['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID']) {
   if (!process.env[key]) { console.error(`Missing ${key}. Add it in GitHub → Settings → Secrets and variables → Actions.`); process.exit(1); }
@@ -27,10 +56,10 @@ console.log(`▶ Deploying "${project}"`);
 npm(['run', 'check']);
 
 // 2. Database: find it by name or create it.
-let dbId = '';
-try { dbId = (JSON.parse(wrangler(['d1', 'list', '--json'])).find((d) => d.name === dbName) || {}).uuid || ''; } catch { /* create below */ }
+let dbId = (JSON.parse(wrangler(['d1', 'list', '--json'], { what: 'checking your Cloudflare login (listing databases)' }))
+  .find((d) => d.name === dbName) || {}).uuid || '';
 if (!dbId) {
-  const out = wrangler(['d1', 'create', dbName]);
+  const out = wrangler(['d1', 'create', dbName], { what: `creating the database "${dbName}"` });
   dbId = (out.match(/"?database_id"?\s*[=:]\s*"([0-9a-f-]{36})"/) || [])[1] || '';
   if (!dbId) dbId = (JSON.parse(wrangler(['d1', 'list', '--json'])).find((d) => d.name === dbName) || {}).uuid || '';
   if (!dbId) { console.error('Could not create the database'); process.exit(1); }
@@ -40,8 +69,9 @@ toml = toml.replace(/database_id\s*=\s*"[^"]*"/, `database_id = "${dbId}"`);
 writeFileSync(tomlPath, toml);
 
 // 3. Schema + first-time menu.
-wrangler(['d1', 'migrations', 'apply', 'DB', '--remote'], { inherit: true });
-wrangler(['d1', 'execute', 'DB', '--remote', '--file=build/seed.sql'], { inherit: true });
+console.log(wrangler(['d1', 'migrations', 'apply', 'DB', '--remote'], { inherit: true, what: 'setting up database tables' }));
+wrangler(['d1', 'execute', 'DB', '--remote', '--file=build/seed.sql'], { inherit: true, what: 'loading the menu' });
+console.log('  menu loaded');
 
 // 4. First-time logins (skipped if any password already exists).
 const existing = JSON.parse(wrangler(['d1', 'execute', 'DB', '--remote', '--json', '--command', 'SELECT COUNT(*) AS n FROM admin_users']))[0].results[0].n;
@@ -60,8 +90,13 @@ if (existing === 0) {
 }
 
 // 5. Pages project + deploy to production.
-try { wrangler(['pages', 'project', 'create', project, '--production-branch', 'main']); console.log(`  created Pages project ${project}`); } catch { /* already exists */ }
-const out = wrangler(['pages', 'deploy', '--branch', 'main', '--commit-dirty=true']);
+try {
+  execFileSync('npx', ['wrangler', 'pages', 'project', 'create', project, '--production-branch', 'main'], { stdio: 'pipe' });
+  console.log(`  created Pages project ${project}`);
+} catch (err) {
+  if (!/already exists|code: 8000002/i.test(stripAnsi(`${err.stdout}${err.stderr}`))) explain(err, `creating the Pages project "${project}"`);
+}
+const out = wrangler(['pages', 'deploy', '--branch', 'main', '--commit-dirty=true'], { what: 'uploading the website' });
 console.log(out);
 const urls = [...out.matchAll(/https:\/\/[a-z0-9.-]+\.pages\.dev/g)].map((m) => m[0]);
 const site = `https://${project}.pages.dev`;
