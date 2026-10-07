@@ -44,5 +44,5 @@ console.log(`
 ✓ Done! Next:
   • Set the owner password:  npm run set-password -- owner --remote
   • Set the staff password:  npm run set-password -- staff --remote
-  • Open https://${project}.pages.dev  and  https://${project}.pages.dev/admin/
+  • Open the *.pages.dev link printed above (Cloudflare may add letters if the name was taken), plus /admin/
 `);

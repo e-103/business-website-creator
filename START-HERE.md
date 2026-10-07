@@ -40,15 +40,15 @@ Press `Ctrl+C` in the terminal to stop.
    ```
    A browser window opens: click **Allow**. The script creates the database,
    loads the menu, and deploys. When it's done you get a link like
-   **https://yumyum.pages.dev**.
+   **https://yumyumrgv.pages.dev**.
 3. Set the live passwords:
    ```bash
    npm run set-password -- owner --remote
    npm run set-password -- staff --remote
    ```
 
-> If the name `yumyum` is taken on Cloudflare, change `name = "yumyum"` in
-> `wrangler.toml` to something else (e.g. `yumyum-rgv`) and run `npm run setup` again.
+> If the name `yumyumrgv` is taken on Cloudflare, change `name = "yumyumrgv"` in
+> `wrangler.toml` to something else (e.g. `yumyumrgv-demo`) and run `npm run setup` again.
 
 ## 3. Every update after that
 

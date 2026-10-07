@@ -109,7 +109,10 @@ try {
 }
 const out = wrangler(['pages', 'deploy', '--branch', 'main', '--commit-dirty=true'], { what: 'uploading the website' });
 console.log(out);
+// Cloudflare adds a suffix when a name is taken (e.g. yumyum → yumyum-blp), so read the
+// real address from the deploy output: https://<hash>.<real-name>.pages.dev
 const urls = [...out.matchAll(/https:\/\/[a-z0-9.-]+\.pages\.dev/g)].map((m) => m[0]);
-const site = `https://${project}.pages.dev`;
+const real = (urls[0] || '').match(/^https:\/\/[a-z0-9]+\.([a-z0-9-]+)\.pages\.dev$/);
+const site = real ? `https://${real[1]}.pages.dev` : `https://${project}.pages.dev`;
 console.log(`✓ Live: ${site}`);
 summary(`### ✅ ${project} is live\n- Website: ${site}\n- Kitchen / admin: ${site}/admin/\n${urls.length ? `- This deploy: ${urls[0]}\n` : ''}`);

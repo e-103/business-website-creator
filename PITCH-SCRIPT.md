@@ -91,7 +91,7 @@ or laptop. Fill in **[Your name]** and **[your offer]** before you go.
 ---
 
 ### Before you go
-- [ ] Demo is live (`npm run setup` → `https://yumyum.pages.dev`) with a staff password set
+- [ ] Demo is live (`npm run setup` → `https://yumyumrgv.pages.dev`) with a staff password set
 - [ ] Kitchen screen signed in, **alerts ON**, volume up
 - [ ] Cancel your test orders afterward on the kitchen screen
 - [ ] Bring [TO-CONFIRM.md](TO-CONFIRM.md) to fill in with the owner (Mission street number, combos, holidays)
