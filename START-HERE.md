@@ -181,4 +181,4 @@ Only needed if fake orders ever show up. Cloudflare dashboard → Turnstile → 
 - Card payments are only trusted after a **signed** webhook from Stripe/Square.
 - Order rate limiting + hidden honeypot field against spam.
 - Customer order links use unguessable 192-bit tokens and never show phone/email.
-- 42 automated tests run before every deploy.
+- 49 automated tests run before every deploy.

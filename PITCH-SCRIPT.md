@@ -9,7 +9,7 @@ laptop or second phone. Fill in **[your offer]** before you go.
 ## English
 
 **Intro**
-> "Hi, I'm Emiliano Luna. I'm a computer science and software engineering major at
+> "Hi, I'm Emiliano Luna. I'm a computer science major, with a concentration in cybersecurity, at
 > St. Edward's University in Austin, but I'm from here. I went to Mission High School, right
 > next door, and I used to eat here all the time. So when I started building websites for
 > local businesses, Yum Yum was the first place I thought of."
@@ -64,7 +64,7 @@ laptop or second phone. Fill in **[your offer]** before you go.
 ## Español
 
 **Presentación**
-> "Hola, soy Emiliano Luna. Estudio ciencias de la computación e ingeniería de software en
+> "Hola, soy Emiliano Luna. Estudio ciencias de la computación, con especialización en ciberseguridad, en
 > St. Edward's University en Austin, pero soy de aquí. Fui a Mission High School, aquí al
 > lado, y venía a comer aquí seguido. Cuando empecé a hacer páginas web para negocios
 > locales, Yum Yum fue el primer lugar en que pensé."
