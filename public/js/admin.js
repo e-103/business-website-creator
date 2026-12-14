@@ -144,11 +144,12 @@ async function start(role) {
 function switchTab(tab) {
   state.tab = tab;
   $('#tabs').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-  for (const t of ['orders', 'menu', 'locations', 'settings']) $(`#tab-${t}`).hidden = t !== tab;
+  for (const t of ['orders', 'menu', 'locations', 'settings', 'security']) $(`#tab-${t}`).hidden = t !== tab;
   if (tab === 'orders') loadOrders();
   if (tab === 'menu') loadMenu();
   if (tab === 'locations') renderLocationsTab();
   if (tab === 'settings') renderSettingsTab();
+  if (tab === 'security') renderSecurityTab();
 }
 
 // ---------- locations / pause ----------
@@ -766,4 +767,56 @@ function passwordPanel() {
       field('New password (10+ characters)', next)),
     err,
     el('div', { class: 'actions' }, el('button', { type: 'button', class: 'btn primary', onclick: save }, 'Change password')));
+}
+
+// ---------- security monitoring (owner only) ----------
+// Everything shown here comes from requests made by strangers (paths, user
+// agents), so it is rendered with el()/textContent only, never as raw HTML.
+
+const SEVERITY_ORDER = { high: 0, medium: 1, low: 2, info: 3 };
+
+async function renderSecurityTab(hours = 24) {
+  const root = $('#security-root');
+  root.replaceChildren(el('p', { class: 'muted', text: 'Loading security events…' }));
+  let data;
+  try {
+    data = await call(`/api/admin/security-events?hours=${hours}`);
+  } catch {
+    root.replaceChildren(el('p', { class: 'muted', text: 'Could not load security events.' }));
+    return;
+  }
+  const counts = [...data.counts].sort((a, b) => (SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]) || b.n - a.n);
+  const range = el('select', { onchange: (e) => renderSecurityTab(Number(e.target.value)) },
+    [[24, 'Last 24 hours'], [168, 'Last 7 days'], [720, 'Last 30 days']].map(([h, label]) =>
+      el('option', { value: h, text: label, selected: h === hours })));
+  root.replaceChildren(
+    el('div', { class: 'panel' },
+      el('h2', { text: 'Security events' }),
+      el('p', { class: 'muted', text: 'Sign-ins, denied requests, rate limits, bad webhook signatures and server errors. Kept for 30 days.' }),
+      field('Time range', range),
+      counts.length
+        ? el('div', { class: 'table-wrap' }, el('table', { class: 'list' },
+          el('thead', {}, el('tr', {}, ['Severity', 'Event', 'Count'].map((h) => el('th', { text: h })))),
+          el('tbody', {}, counts.map((c) => el('tr', {},
+            el('td', { text: c.severity }), el('td', { text: c.type }), el('td', { text: c.n }))))))
+        : el('div', { class: 'empty', text: 'No security events in this time range.' }),
+      data.top_ips.length ? el('h3', { text: 'Most denied IP addresses' }) : null,
+      data.top_ips.length ? el('ul', {}, data.top_ips.map((r) => el('li', { text: `${r.ip}: ${r.n} denied/failed requests` }))) : null,
+    ),
+    el('div', { class: 'panel' },
+      el('h2', { text: 'Recent events' }),
+      data.recent.length
+        ? el('div', { class: 'table-wrap' }, el('table', { class: 'list' },
+          el('thead', {}, el('tr', {}, ['Time', 'Severity', 'Event', 'Status', 'Request', 'IP', 'Detail'].map((h) => el('th', { text: h })))),
+          el('tbody', {}, data.recent.map((e) => el('tr', {},
+            el('td', { text: new Date(e.ts).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit' }) }),
+            el('td', { text: e.severity }),
+            el('td', { text: e.type + (e.role ? ` (${e.role})` : '') }),
+            el('td', { text: e.status }),
+            el('td', { text: `${e.method} ${e.path}` }),
+            el('td', { text: e.ip }),
+            el('td', { text: e.detail }))))))
+        : el('div', { class: 'empty', text: 'Nothing recorded yet.' }),
+    ),
+  );
 }
